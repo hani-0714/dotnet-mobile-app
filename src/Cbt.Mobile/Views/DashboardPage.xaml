@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Cbt.Mobile.Views.DashboardPage"
+             Style="{StaticResource MobilePage}"
+             Shell.NavBarIsVisible="False"
+             Title="Home">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0" Padding="20,16,20,8">
+            <VerticalStackLayout Spacing="14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{Binding Greeting}" Style="{StaticResource H1}" FontSize="22" VerticalOptions="Center" />
+                    <Image Grid.Column="1" Source="logoicon.png" WidthRequest="36" HeightRequest="36" Aspect="AspectFit" />
+                </Grid>
+
+                <!-- Static Personal Finance Post -->
+                <Border Stroke="{StaticResource InputLine}" StrokeThickness="1" BackgroundColor="White"
+                        StrokeShape="RoundRectangle 14" Padding="0">
+                    <VerticalStackLayout>
+                        <Image Source="post.jpg" HeightRequest="180" Aspect="AspectFill" />
+                        <VerticalStackLayout Padding="16" Spacing="6">
+                            <Label x:Name="LblPostCategory" Text="PERSONAL FINANCE" FontSize="11"
+                                   FontFamily="PoppinsSemiBold" CharacterSpacing="1"
+                                   TextColor="{StaticResource TextPrimary}" />
+                            <Label x:Name="LblPostTitle" Text="Build your home. Together."
+                                   FontFamily="PoppinsBold" FontSize="16"
+                                   TextColor="{StaticResource TextPrimary}" />
+                            <Label x:Name="LblPostDesc" Text="Realize your dream with our exciting financing with competitive rates."
+                                   Style="{StaticResource Body}" FontSize="13" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Promo Banner -->
+                <Border Padding="0" StrokeThickness="0"
+                        BackgroundColor="{StaticResource PromoBg}" StrokeShape="RoundRectangle 10">
+                    <Grid ColumnDefinitions="88,*" ColumnSpacing="0">
+                        <Image Grid.Column="0" Source="cashback.jpg" Aspect="AspectFill"
+                               HeightRequest="88" WidthRequest="88" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4" Padding="12,10">
+                            <Label x:Name="LblPromoTitle" Text="Oh My Cashback is back!"
+                                   FontFamily="PoppinsSemiBold" FontSize="13"
+                                   TextColor="{StaticResource TextPrimary}" />
+                            <Label x:Name="LblPromoDesc" Text="Stand a chance to win cash prize with our financing!"
+                                   Style="{StaticResource Body}" FontSize="11"
+                                   MaxLines="3" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Tab Bar -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" HeightRequest="60" BackgroundColor="White">
+            <BoxView Grid.ColumnSpan="2" HeightRequest="1" Color="{StaticResource InputLine}" VerticalOptions="Start" />
+            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" HorizontalOptions="Center" Spacing="3">
+                <Image Source="logoicon.png" WidthRequest="24" HeightRequest="24" Aspect="AspectFit"
+                       HorizontalOptions="Center" />
+                <Label x:Name="LblHome" Text="Home" FontSize="10" FontFamily="PoppinsSemiBold"
+                       TextColor="{StaticResource BrandPurpleBright}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Center" Spacing="3">
+                <Label Text="👤" FontSize="20" HorizontalOptions="Center" HorizontalTextAlignment="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoProfileCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label x:Name="LblProfile" Text="Profile" FontSize="10" FontFamily="PoppinsRegular"
+                       TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoProfileCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

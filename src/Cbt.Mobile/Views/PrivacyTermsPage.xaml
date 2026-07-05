@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Cbt.Mobile.Views.Controls"
+             x:Class="Cbt.Mobile.Views.PrivacyTermsPage"
+             Style="{StaticResource MobilePage}"
+             Shell.NavBarIsVisible="False"
+             Title="Privacy Policy">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="24,12">
+        <Grid ColumnDefinitions="40,*,40">
+            <Button Grid.Column="0" Text="‹" Clicked="OnBackClicked" Style="{StaticResource BackBtn}" />
+            <Label Grid.Column="1" Text="Privacy Policy" Style="{StaticResource NavTitle}" />
+        </Grid>
+
+        <VerticalStackLayout x:Name="StepBarContainer" Grid.Row="1" Spacing="4" Margin="0,8,0,0">
+            <Label Text="STEP 2 OF 4" Style="{StaticResource Caption}" />
+            <controls:StepProgressBar ActiveStep="2" TotalSteps="4" />
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="2" Margin="0,12">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Privacy Policy" Style="{StaticResource H2}" />
+                <Label x:Name="TermsLabel" Style="{StaticResource Body}" FontSize="13"
+                       TextColor="{StaticResource TextSecondary}" LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="3" Spacing="14">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <CheckBox x:Name="AgreeCheckBox" Color="{StaticResource BrandGreen}" VerticalOptions="Start" />
+                <Label Grid.Column="1" Text="I agree to the Terms &amp; Conditions and the Privacy Policy"
+                       FontSize="12" TextColor="{StaticResource TextPrimary}" LineBreakMode="WordWrap" VerticalOptions="Center" />
+            </Grid>
+            <Button x:Name="NextButton" Text="NEXT" Clicked="OnAcceptClicked"
+                    Style="{StaticResource BtnPrimary}" IsEnabled="False" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

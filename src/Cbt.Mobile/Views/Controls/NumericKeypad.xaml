@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Cbt.Mobile.Views.Controls.NumericKeypad">
+    <VerticalStackLayout Spacing="6" BackgroundColor="#ECECEC" Padding="6,8,6,12">
+        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="6" RowSpacing="6">
+            <Border Grid.Row="0" Grid.Column="0" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 6" HeightRequest="48">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnKeyTapped" CommandParameter="1" />
+                </Border.GestureRecognizers>
+                <Label Text="1" FontSize="22" TextColor="#212121"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <Border Grid.Row="0" Grid.Column="1" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 6" HeightRequest="48">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnKeyTapped" CommandParameter="2" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="0" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="2" FontSize="22" TextColor="#212121" HorizontalTextAlignment="Center" />
+                    <Label Text="ABC" FontSize="8" TextColor="#757575" HorizontalTextAlignment="Center" Margin="0,-4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="0" Grid.Column="2" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 6" HeightRequest="48">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnKeyTapped" CommandParameter="3" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="0" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="3" FontSize="22" TextColor="#212121" HorizontalTextAlignment="Center" />
+                    <Label Text="DEF" FontSize="8" TextColor="#757575" HorizontalTextAlignment="Center" Margin="0,-4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="0" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 6" HeightRequest="48">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnKeyTapped" CommandParameter="4" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="0" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="4" FontSize="22" TextColor="#212121" HorizontalTextAlignment="Center" />
+                    <Label Text="GHI" FontSize="8" TextColor="#757575" HorizontalTextAlignment="Center" Margin="0,-4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="1" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 6" HeightRequest="48">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnKeyTapped" CommandParameter="5" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="0" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="5" FontSize="22" TextColor="#212121" HorizontalTextAlignment="Center" />
+                    <Label Text="JKL" FontSize="8" TextColor="#757575" HorizontalTextAlignment="Center" Margin="0,-4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="2" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 6" HeightRequest="48">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnKeyTapped" CommandParameter="6" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="0" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="6" FontSize="22" TextColor="#212121" HorizontalTextAlignment="Center" />
+                    <Label Text="MNO" FontSize="8" TextColor="#757575" HorizontalTextAlignment="Center" Margin="0,-4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="2" Grid.Column="0" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 6" HeightRequest="48">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnKeyTapped" CommandParameter="7" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="0" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="7" FontSize="22" TextColor="#212121" HorizontalTextAlignment="Center" />
+                    <Label Text="PQRS" FontSize="8" TextColor="#757575" HorizontalTextAlignment="Center" Margin="0,-4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="2" Grid.Column="1" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 6" HeightRequest="48">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnKeyTapped" CommandParameter="8" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="0" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="8" FontSize="22" TextColor="#212121" HorizontalTextAlignment="Center" />
+                    <Label Text="TUV" FontSize="8" TextColor="#757575" HorizontalTextAlignment="Center" Margin="0,-4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Row="2" Grid.Column="2" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 6" HeightRequest="48">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnKeyTapped" CommandParameter="9" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="0" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="9" FontSize="22" TextColor="#212121" HorizontalTextAlignment="Center" />
+                    <Label Text="WXYZ" FontSize="8" TextColor="#757575" HorizontalTextAlignment="Center" Margin="0,-4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+            <BoxView Grid.Row="3" Grid.Column="0" Color="Transparent" />
+            <Border Grid.Row="3" Grid.Column="1" BackgroundColor="White" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 6" HeightRequest="48">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnKeyTapped" CommandParameter="0" />
+                </Border.GestureRecognizers>
+                <Label Text="0" FontSize="22" TextColor="#212121"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <Button Grid.Row="3" Grid.Column="2" Text="⌫" Clicked="OnBackspaceClicked"
+                    BackgroundColor="White" TextColor="#212121" FontSize="18"
+                    CornerRadius="6" HeightRequest="48" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentView>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Cbt.Mobile.Views.Controls"
+             x:Class="Cbt.Mobile.Views.OtpEntryPage"
+             Style="{StaticResource MobilePage}"
+             Shell.NavBarIsVisible="False"
+             Title="OTP">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <!-- Error Toast Banner -->
+        <Border x:Name="ErrorBanner" Grid.Row="0" IsVisible="False"
+                BackgroundColor="#FFEBEE" Padding="14,10" StrokeThickness="0"
+                Margin="0" StrokeShape="RoundRectangle 0">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <Border WidthRequest="28" HeightRequest="28" StrokeThickness="0"
+                        BackgroundColor="#E53935" StrokeShape="RoundRectangle 14">
+                    <Label Text="!" FontSize="16" FontAttributes="Bold" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                    <Label x:Name="ErrorTitle" Text="Incorrect OTP" FontSize="13"
+                           FontAttributes="Bold" TextColor="#212121" />
+                    <Label x:Name="ErrorDetail" Text="Please enter your OTP again" FontSize="11"
+                           TextColor="#757575" />
+                </VerticalStackLayout>
+                <Label Grid.Column="2" Text="✕" FontSize="16" TextColor="#757575"
+                       VerticalOptions="Start" Margin="0,2,4,0">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDismissError" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Padding="20,12,20,0" ColumnDefinitions="40,*,Auto">
+            <Button Grid.Column="0" Text="‹" Clicked="OnBackClicked" Style="{StaticResource BackBtn}" />
+            <Button Grid.Column="2" Text="{Binding ResendLabel}" Command="{Binding ResendCommand}"
+                    BackgroundColor="{StaticResource LangInactiveBg}" TextColor="{StaticResource TextSecondary}"
+                    FontSize="10" Padding="12,6" CornerRadius="14" HeightRequest="30" />
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="2" Padding="24,20" Spacing="16" VerticalOptions="Start">
+            <Border WidthRequest="52" HeightRequest="52" StrokeThickness="1"
+                    Stroke="{StaticResource InputLine}" BackgroundColor="White"
+                    StrokeShape="RoundRectangle 12" HorizontalOptions="Start">
+                <Label Text="{Binding OtpIcon}" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Enter 4-digit code sent to" Style="{StaticResource Body}" FontSize="16" />
+                <Label Text="{Binding MaskedDestination}" FontSize="15" FontAttributes="Bold"
+                       TextColor="{StaticResource BrandPurpleBright}" />
+            </VerticalStackLayout>
+
+            <controls:OtpBoxes Code="{Binding Code}" Margin="0,12,0,0" />
+
+            <Label Text="CHANGE EMAIL ADDRESS" FontSize="12" FontAttributes="Bold"
+                   TextColor="{StaticResource BrandPurpleBright}" CharacterSpacing="1"
+                   HorizontalTextAlignment="Center" Margin="0,8,0,0"
+                   IsVisible="{Binding IsEmailMode}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ChangeEmailCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Button Text="VERIFY" Command="{Binding VerifyCommand}"
+                    Style="{StaticResource BtnPrimary}" Margin="0,8,0,0" />
+        </VerticalStackLayout>
+
+        <controls:NumericKeypad Grid.Row="3" TargetText="{Binding Code}" MaxLength="4" />
+    </Grid>
+</ContentPage>

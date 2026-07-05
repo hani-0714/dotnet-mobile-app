@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Cbt.Api/Cbt.Api.csproj" />
+    <Project Path="src/Cbt.Application/Cbt.Application.csproj" />
+    <Project Path="src/Cbt.Domain/Cbt.Domain.csproj" />
+    <Project Path="src/Cbt.Infrastructure/Cbt.Infrastructure.csproj" />
+    <Project Path="src/Cbt.Mobile/Cbt.Mobile.csproj" />
+  </Folder>
+</Solution>

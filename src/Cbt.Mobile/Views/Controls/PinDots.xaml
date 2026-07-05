@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Cbt.Mobile.Views.Controls.PinDots">
+    <Grid ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="12" HorizontalOptions="Center">
+        <VerticalStackLayout Grid.Column="0" Spacing="4" HorizontalOptions="Center">
+            <Label x:Name="Dot1" FontSize="14" TextColor="#212121" HorizontalOptions="Center" />
+            <BoxView HeightRequest="2" WidthRequest="36" Color="#BDBDBD" />
+        </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="1" Spacing="4" HorizontalOptions="Center">
+            <Label x:Name="Dot2" FontSize="14" TextColor="#212121" HorizontalOptions="Center" />
+            <BoxView HeightRequest="2" WidthRequest="36" Color="#BDBDBD" />
+        </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="Center">
+            <Label x:Name="Dot3" FontSize="14" TextColor="#212121" HorizontalOptions="Center" />
+            <BoxView HeightRequest="2" WidthRequest="36" Color="#BDBDBD" />
+        </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="3" Spacing="4" HorizontalOptions="Center">
+            <Label x:Name="Dot4" FontSize="14" TextColor="#212121" HorizontalOptions="Center" />
+            <BoxView HeightRequest="2" WidthRequest="36" Color="#BDBDBD" />
+        </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="4" Spacing="4" HorizontalOptions="Center">
+            <Label x:Name="Dot5" FontSize="14" TextColor="#212121" HorizontalOptions="Center" />
+            <BoxView HeightRequest="2" WidthRequest="36" Color="#BDBDBD" />
+        </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="5" Spacing="4" HorizontalOptions="Center">
+            <Label x:Name="Dot6" FontSize="14" TextColor="#212121" HorizontalOptions="Center" />
+            <BoxView HeightRequest="2" WidthRequest="36" Color="#BDBDBD" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentView>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Cbt.Mobile.Views.Controls"
+             x:Class="Cbt.Mobile.Views.BiometricPage"
+             Style="{StaticResource MobilePage}"
+             Shell.NavBarIsVisible="False"
+             Title="Biometric">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="24,12">
+        <VerticalStackLayout Spacing="8">
+            <Button Text="‹" Clicked="OnBackClicked" Style="{StaticResource BackBtn}" />
+            <Label x:Name="StepLabel" Text="STEP 4 OF 4" Style="{StaticResource Caption}" />
+            <controls:StepProgressBar x:Name="StepBar" ActiveStep="4" TotalSteps="4" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="20" VerticalOptions="Center" Padding="0,20">
+            <HorizontalStackLayout HorizontalOptions="Start" Spacing="16" Margin="0,0,0,8">
+                <Border WidthRequest="64" HeightRequest="64" Stroke="{StaticResource InputLine}" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12" BackgroundColor="White">
+                    <Label Text="☺" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Border WidthRequest="64" HeightRequest="64" Stroke="{StaticResource InputLine}" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12" BackgroundColor="White">
+                    <Label Text="◎" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+            </HorizontalStackLayout>
+            <Label Text="For more seamless experience, please enable the biometric login"
+                   Style="{StaticResource Body}" FontSize="16"
+                   TextColor="{StaticResource TextPrimary}" Margin="0,0,40,0"
+                   LineBreakMode="WordWrap" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="8" Margin="0,0,0,12">
+            <Button Text="ENABLE NOW" Clicked="OnEnableClicked" Style="{StaticResource BtnPrimary}" />
+            <Button Text="MAYBE LATER" Clicked="OnLaterClicked" Style="{StaticResource BtnGhost}"
+                    FontAttributes="Bold" CharacterSpacing="1" TextColor="{StaticResource BrandPurpleBright}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

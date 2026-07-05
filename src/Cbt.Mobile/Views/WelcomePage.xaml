@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Cbt.Mobile.Views.WelcomePage"
+             BackgroundColor="#FAFAFA"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto" Padding="0">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="24,16,24,8" Spacing="0">
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+                    <Image Source="logoname.png" WidthRequest="180" HeightRequest="45"
+                           Aspect="AspectFit" HorizontalOptions="Start" VerticalOptions="Center" />
+                    <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Start">
+                        <Button x:Name="MyLangBtn" Text="MY" Clicked="OnMalayClicked" FontSize="11" Padding="14,6"
+                                FontFamily="PoppinsSemiBold"
+                                HeightRequest="32" WidthRequest="46" CornerRadius="16"
+                                BackgroundColor="#F5F5F5" TextColor="#757575" />
+                        <Button x:Name="EnLangBtn" Text="EN" Clicked="OnEnglishClicked" FontSize="11" Padding="14,6"
+                                FontFamily="PoppinsSemiBold"
+                                HeightRequest="32" WidthRequest="46" CornerRadius="16"
+                                BackgroundColor="#9C27B0" TextColor="White" />
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <Label x:Name="LblWelcome" Text="Welcome to&#x0a;Koperasi Tentera"
+                       FontFamily="PoppinsBold" FontSize="24"
+                       TextColor="#212121" LineBreakMode="WordWrap" Margin="0,0,0,32" />
+
+                <Label x:Name="LblIcNumber" Text="IC NUMBER" FontFamily="PoppinsSemiBold"
+                       FontSize="11" TextColor="#9E9E9E" CharacterSpacing="0.8" />
+                <Entry x:Name="IcEntry" Text="{Binding IcNumber}" Placeholder="Please enter IC number"
+                       FontFamily="PoppinsRegular"
+                       Keyboard="Numeric" MaxLength="12"
+                       TextColor="#212121" PlaceholderColor="#9E9E9E" BackgroundColor="Transparent"
+                       FontSize="16" HeightRequest="40" Margin="0,4,0,0"
+                       TextChanged="OnIcTextChanged" />
+                <BoxView HeightRequest="1" Color="#BDBDBD" Margin="0,0,0,28" />
+
+                <Button x:Name="LoginBtn" Text="LOGIN" Command="{Binding LoginCommand}"
+                        FontFamily="PoppinsBold"
+                        BackgroundColor="#E8E8E8" TextColor="White" FontSize="14"
+                        CornerRadius="25" HeightRequest="50" CharacterSpacing="1" Margin="0,0,0,20" />
+
+                <Label Text="{Binding ErrorMessage}" TextColor="#C62828" FontSize="12"
+                       FontFamily="PoppinsRegular"
+                       HorizontalTextAlignment="Center" Margin="0,0,0,12" />
+
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="0" Margin="0,0,0,12">
+                    <Label x:Name="LblNewUser" Text="New to Koperasi Tentera? " TextColor="#757575"
+                           FontFamily="PoppinsRegular" FontSize="13" />
+                    <Label x:Name="LblRegister" Text="Register now" TextColor="#9C27B0" FontSize="13"
+                           FontFamily="PoppinsSemiBold">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding RegisterCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" Margin="16,0,16,16" BackgroundColor="#F3E5F5" ColumnDefinitions="88,*">
+            <Image Grid.Column="0" Source="cashback.jpg" Aspect="AspectFill" HeightRequest="88" />
+            <VerticalStackLayout Grid.Column="1" Padding="12,14" Spacing="4" VerticalOptions="Center">
+                <Label x:Name="LblPromoTitle" Text="Oh My Cashback is back!" FontFamily="PoppinsSemiBold"
+                       FontSize="13" TextColor="#212121" />
+                <Label x:Name="LblPromoDesc" Text="Stand a chance to win cash prize with our financing!"
+                       FontFamily="PoppinsRegular" FontSize="11" TextColor="#757575" LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

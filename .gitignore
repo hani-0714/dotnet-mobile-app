@@ -1,0 +1,13 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.cursor/
+.env
+**/appsettings.Local.json
+**/appsettings.Development.json
+!**/appsettings.Development.json.example
+secrets.json
+Thumbs.db
+*.rar

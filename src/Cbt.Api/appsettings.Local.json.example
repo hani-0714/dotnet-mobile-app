@@ -1,0 +1,5 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER_NAME;Database=cbt_db;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}

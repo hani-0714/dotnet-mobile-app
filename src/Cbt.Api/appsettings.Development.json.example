@@ -1,0 +1,21 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER_NAME;Database=cbt_db;Trusted_Connection=True;TrustServerCertificate=True;"
+  },
+  "AppSettings": {
+    "ExposeOtpInDevelopment": true,
+    "Twilio": {
+      "AccountSid": "YOUR_TWILIO_ACCOUNT_SID",
+      "AuthToken": "YOUR_TWILIO_AUTH_TOKEN",
+      "FromNumber": "+1XXXXXXXXXX"
+    },
+    "Smtp": {
+      "Host": "smtp.gmail.com",
+      "Port": 587,
+      "Username": "your-email@gmail.com",
+      "Password": "YOUR_GMAIL_APP_PASSWORD",
+      "FromEmail": "your-email@gmail.com",
+      "FromName": "Koperasi Tentera"
+    }
+  }
+}
